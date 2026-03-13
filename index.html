@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>      
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rosa App</title>  
+    <link rel="stylesheet" href="style.css">
+   
+</head> 
+<body>
+    <div class="container">
+        <h1>ROSA POZO</h1>
+        
+        <p>Methotrexate 2.5ML/ Injeccion</p>
+        <fieldset   >
+            <legend class="legend">Dosis</legend>
+            <p>2.5ML/ x Week</p>
+        </fieldset>
+        <fieldset>
+            <legend class="legend">Dia & Lado en que se aplica</legend>
+            <p>Entre la Informacion en estos campos:</p>
+               <form id="injection-form" onsubmit="event.preventDefault(); saveData();">
+                   <label class="form-label" for="date">Fecha:</label>
+                   <input class="date" id="date" name="date"><br><br>
+                   <label class="form-label" for="side">Lado  :</label>
+                   <select class="form-select" id="side" name="side">
+                       <option value="Izquierdo">Izquierdo</option>
+                       <option value="Derecho">Derecho</option>
+                   </select><br><br>
+                   
+                   <legend class="bntlegend">Presione el boton para guardar la informacion</legend> 
+                  <p class="bnt-position"> <button class="btn" onclick="saveData()" type="submit">PRESIONE</button></p>
+                  </form>
+                </fieldset>
+            <!-- JavaScript para guardar y mostrar la informacion de la ultima inyeccion -->
+                   <script>   
+
+            function saveData() {
+                const date = document.getElementById('date').value;
+                const side = document.getElementById('side').value;
+                localStorage.setItem('lastInjectionDate', date);
+                localStorage.setItem('lastInjectionSide', side);
+                updateLastInjection();
+            };
+            
+
+            function updateLastInjection() {
+                const lastDate = localStorage.getItem('lastInjectionDate');
+                const lastSide = localStorage.getItem('lastInjectionSide');
+                document.getElementById('last-injection-date').textContent = lastDate ? lastDate : 'N/A';
+                document.getElementById('last-injection-side').textContent = lastSide ? lastSide : 'N/A';
+            };
+
+            // Load last injection data on page load
+            window.onload = updateLastInjection; 
+        </script> 
+                <fieldset class="field-last-injection">
+                    <legend class="legend">Ultima Inyeccion</legend>
+                   <div class="last-injection">
+                       <p class="last-data">Ultima Inyeccion:  <span class="info" id="last-injection-date"></span>
+                     </p> <script>
+                        document.getElementById("last-injection-date").textContent = localStorage.getItem('lastInjectionDate') || 'N/A';
+                     </script>
+                       <p class="last-data">Lado :   <span class="info" id="last-injection-side"><script>
+                        document.getElementById("last-injection-side").textContent = localStorage.getItem('lastInjectionSide') || 'N/A';
+                       </script>
+
+                       </span></p>
+                   </div>
+                </fieldset>
+      
+
+    </div>
+
+
+
+      
